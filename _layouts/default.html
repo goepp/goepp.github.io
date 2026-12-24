@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
 
-<title>{{ page.title }} · {{ page.description }}</title>
+<title>{% if page.ref == "home" %}{{ site.title }} · {{ page.description }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
 {% seo title=false %}
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
@@ -30,7 +30,12 @@
       .page-header { position: relative; }
       .lang-switch { position: absolute; top: 1rem; right: 1rem; padding: 0.3rem 0.7rem; font-size: 0.85rem; color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 0.3rem; }
       .lang-switch:hover { color: #fff; background: rgba(255,255,255,0.15); text-decoration: none; }
-      .page-header { background: #fff; color: #222; border-bottom: 1px solid #e5e5e5; padding: 2.5rem 1.5rem 2rem; }
+      .page-header { background: #fff; color: #222; padding: 2.5rem 1.5rem 1.5rem; }
+      .tabs { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.75rem; padding: 0 0.5rem; border-bottom: 1px solid #e5e5e5; }
+      .tabs a { padding: 0.6rem 0; color: #666; border-bottom: 2px solid transparent; }
+      .tabs a:hover { color: #222; text-decoration: none; }
+      .tabs a.active { color: #222; border-bottom-color: #1f5f8b; }
+      @media (max-width: 36em) { .tabs { column-gap: 0.9rem; font-size: 0.9rem; } }
       .project-tagline { opacity: 1; color: #666; margin-bottom: 0; }
       .main-content h1, .main-content h2, .main-content h3 { color: #222; }
       a, a:hover { color: #1f5f8b; }
@@ -43,13 +48,13 @@
     <a id="skip-to-content" href="#content">Skip to the content.</a>
 
     <header class="page-header" role="banner">
-      {% if page.lang == "fr" %}
-        <a class="lang-switch" onclick="try { localStorage.setItem('lang', this.lang) } catch (e) {}" href="{{ '/' | relative_url }}" hreflang="en" lang="en" aria-label="English version">EN</a>
-      {% else %}
-        <a class="lang-switch" onclick="try { localStorage.setItem('lang', this.lang) } catch (e) {}" href="{{ '/fr/' | relative_url }}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
-      {% endif %}
+      {% assign lang = page.lang | default: "en" %}
+      {% if lang == "fr" %}{% assign other = "en" %}{% else %}{% assign other = "fr" %}{% endif %}
+      {% assign current = site.data.nav | where: "ref", page.ref | first %}
+      {% if current == nil %}{% assign current = site.data.nav | first %}{% endif %}
+      <a class="lang-switch" onclick="try { localStorage.setItem('lang', this.lang) } catch (e) {}" href="{{ current[other].url | relative_url }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{% if other == "fr" %}Version française{% else %}English version{% endif %}">{{ other | upcase }}</a>
       <img class="avatar" src="{{ '/assets/photo.jpg' | relative_url }}" alt="Vivien Goepp" width="600" height="600">
-      <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+      <h1 class="project-name">{{ site.title }}</h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
       {% if site.github.is_project_page %}
         <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
@@ -59,6 +64,12 @@
         <a href="{{ site.github.tar_url }}" class="btn">Download .tar.gz</a>
       {% endif %}
     </header>
+
+    <nav class="tabs">
+      {% for item in site.data.nav %}
+        <a href="{{ item[lang].url | relative_url }}"{% if item.ref == page.ref %} class="active" aria-current="page"{% endif %}>{{ item[lang].label }}</a>
+      {% endfor %}
+    </nav>
 
     <main id="content" class="main-content" role="main">
       {{ content }}

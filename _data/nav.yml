@@ -1,0 +1,15 @@
+- ref: home
+  en: { label: Home, url: / }
+  fr: { label: Accueil, url: /fr/ }
+- ref: research
+  en: { label: Research, url: /research/ }
+  fr: { label: Recherche, url: /fr/recherche/ }
+- ref: publications
+  en: { label: Publications, url: /publications/ }
+  fr: { label: Publications, url: /fr/publications/ }
+- ref: teaching
+  en: { label: Teaching, url: /teaching/ }
+  fr: { label: Enseignement, url: /fr/enseignement/ }
+- ref: contact
+  en: { label: Contact, url: /contact/ }
+  fr: { label: Contact, url: /fr/contact/ }
