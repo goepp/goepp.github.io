@@ -82,3 +82,4 @@ I have presented the following talks and posters:
 ## Service
 
 - 2021–2022: Vice-President of the Young Statisticians' group of the French Statistical Society (SFdS).
+- Reviewer for *Epidemiologic Methods*, *Computational Statistics & Data Analysis* and the *International Journal of Biostatistics*.

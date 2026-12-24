@@ -84,3 +84,4 @@ J'ai présenté les exposés et posters suivants :
 ## Responsabilités
 
 - 2021–2022 : vice-président du Conseil des jeunes statisticiens de la Société française de statistique (SFdS).
+- Relecteur pour les revues *Epidemiologic Methods*, *Computational Statistics & Data Analysis* et *International Journal of Biostatistics*.
