@@ -1,16 +1,17 @@
 ---
 lang: fr
-description: Vivien Goepp, professeur de mathématiques, docteur en statistiques
+title: Vivien Goepp
+description: Professeur de mathématiques · Docteur en statistiques
 ---
 
-## Bonjour !
+## Présentation
 
 Je suis professeur stagiaire de mathématiques au lycée Pierre-Paul Riquet, à Saint-Orens-de-Gameville, près de Toulouse. Je suis agrégé de mathématiques (2026) et docteur en statistiques.
 
 Mes principaux thèmes de recherche sont
 
 - la modélisation statistique et l'apprentissage automatique pour les données biomédicales
-- la transcriptomique spatiale et en cellule unique
+- la transcriptomique spatiale et la transcriptomique en cellule unique (*single-cell*)
 - la régularisation, les modèles parcimonieux et la sélection de variables
 - l'analyse de survie et l'analyse âge-période-cohorte
 

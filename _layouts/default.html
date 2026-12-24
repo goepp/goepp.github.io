@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8">
 
-{% seo %}
+<title>{{ page.title }} · {{ page.description }}</title>
+{% seo title=false %}
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +30,13 @@
       .page-header { position: relative; }
       .lang-switch { position: absolute; top: 1rem; right: 1rem; padding: 0.3rem 0.7rem; font-size: 0.85rem; color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 0.3rem; }
       .lang-switch:hover { color: #fff; background: rgba(255,255,255,0.15); text-decoration: none; }
+      .page-header { background: #fff; color: #222; border-bottom: 1px solid #e5e5e5; padding: 2.5rem 1.5rem 2rem; }
+      .project-tagline { opacity: 1; color: #666; margin-bottom: 0; }
+      .main-content h1, .main-content h2, .main-content h3 { color: #222; }
+      a, a:hover { color: #1f5f8b; }
+      .lang-switch, .lang-switch:hover { color: #1f5f8b; border-color: #ccc; }
+      .lang-switch:hover { background: #f3f3f3; }
+      .avatar { width: 16rem; max-width: 100%; height: auto; margin-bottom: 1rem; }
     </style>
   </head>
   <body>
@@ -40,6 +48,7 @@
       {% else %}
         <a class="lang-switch" onclick="try { localStorage.setItem('lang', this.lang) } catch (e) {}" href="{{ '/fr/' | relative_url }}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
       {% endif %}
+      <img class="avatar" src="{{ '/assets/photo.jpg' | relative_url }}" alt="Vivien Goepp" width="600" height="600">
       <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
       {% if site.github.is_project_page %}
