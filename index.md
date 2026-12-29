@@ -2,7 +2,7 @@
 lang: en
 ref: home
 title: Home
-description: Mathematics teacher · PhD in statistics
+description: Mathematics teacher
 permalink: /
 ---
 

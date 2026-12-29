@@ -1,0 +1,21 @@
+# Published course files. After editing, run: python3 publish.py
+- num: 0
+  titre: "Calcul littéral"
+  source: seconde/0_calc_lit
+  fichiers: [cours]
+- num: 1
+  titre: "Fonctions affines"
+  source: seconde/1_affine
+  fichiers: [cours]
+- num: 2
+  titre: "Vecteurs"
+  source: seconde/2_vecteurs1
+  fichiers: [cours]
+- num: 3
+  titre: "Intervalles et inéquations"
+  source: seconde/3_interv_ineq
+  fichiers: [cours]
+- num: 4
+  titre: "Proportions et évolutions"
+  source: seconde/4_prop_evo
+  fichiers: [cours]

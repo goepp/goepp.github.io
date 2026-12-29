@@ -2,7 +2,7 @@
 lang: en
 ref: teaching
 title: Teaching
-description: Mathematics teacher · PhD in statistics
+description: Mathematics teacher
 permalink: /teaching/
 ---
 
@@ -20,3 +20,7 @@ Trainee mathematics teacher at Lycée Pierre-Paul Riquet, Saint-Orens-de-Gamevil
 
 - one general *seconde* class (first year of upper secondary school);
 - two groups following the specific mathematics course.
+
+## Courses
+
+- *Seconde* course, in French: {% for ch in site.data.cours_seconde %}[{{ ch.titre }}](/cours/seconde-2026-2027/ch{{ ch.num }}_cours.pdf){% unless forloop.last %}, {% endunless %}{% endfor %}

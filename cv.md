@@ -2,7 +2,7 @@
 lang: en
 ref: cv
 title: CV
-description: Mathematics teacher · PhD in statistics
+description: Mathematics teacher
 permalink: /cv/
 ---
 

@@ -5,12 +5,10 @@
 
 <title>{% if page.ref == "home" %}{{ site.title }} · {{ page.description }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
 {% seo title=false %}
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#157878">
+    <meta name="theme-color" content="#fbf7f0">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/cayman.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
     {% if page.url == "/" %}
     <script>
@@ -27,21 +25,39 @@
     </script>
     {% endif %}
     <style>
-      .page-header { position: relative; }
-      .lang-switch { position: absolute; top: 1rem; right: 1rem; padding: 0.3rem 0.7rem; font-size: 0.85rem; color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 0.3rem; }
-      .lang-switch:hover { color: #fff; background: rgba(255,255,255,0.15); text-decoration: none; }
-      .page-header { background: #fff; color: #222; padding: 2.5rem 1.5rem 1.5rem; }
-      .tabs { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.75rem; padding: 0 0.5rem; border-bottom: 1px solid #e5e5e5; }
-      .tabs a { padding: 0.6rem 0; color: #666; border-bottom: 2px solid transparent; }
-      .tabs a:hover { color: #222; text-decoration: none; }
-      .tabs a.active { color: #222; border-bottom-color: #1f5f8b; }
-      @media (max-width: 36em) { .tabs { column-gap: 0.9rem; font-size: 0.9rem; } }
-      .project-tagline { opacity: 1; color: #666; margin-bottom: 0; }
-      .main-content h1, .main-content h2, .main-content h3 { color: #222; }
-      a, a:hover { color: #1f5f8b; }
-      .lang-switch, .lang-switch:hover { color: #1f5f8b; border-color: #ccc; }
-      .lang-switch:hover { background: #f3f3f3; }
-      .avatar { width: 16rem; max-width: 100%; height: auto; margin-bottom: 1rem; }
+      @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('{{ '/assets/fonts/fraunces-600-normal-latin-ext.woff2' | relative_url }}') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('{{ '/assets/fonts/fraunces-600-normal-latin.woff2' | relative_url }}') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Source Sans 3'; font-style: italic; font-weight: 400; font-display: swap; src: url('{{ '/assets/fonts/source-sans-3-400-italic-latin-ext.woff2' | relative_url }}') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: 'Source Sans 3'; font-style: italic; font-weight: 400; font-display: swap; src: url('{{ '/assets/fonts/source-sans-3-400-italic-latin.woff2' | relative_url }}') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url('{{ '/assets/fonts/source-sans-3-400-normal-latin-ext.woff2' | relative_url }}') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url('{{ '/assets/fonts/source-sans-3-400-normal-latin.woff2' | relative_url }}') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url('{{ '/assets/fonts/source-sans-3-600-normal-latin-ext.woff2' | relative_url }}') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url('{{ '/assets/fonts/source-sans-3-600-normal-latin.woff2' | relative_url }}') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      :root { --bg: #fbf7f0; --text: #33291f; --muted: #75685a; --rule: #e8ddcd; --accent: #a2462a; --tint: #f3ecdf; --font: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; --head: 'Fraunces', Georgia, serif; }
+      html { background: var(--bg); }
+      body { font-family: var(--font); color: var(--text); }
+      body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.08; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2722%27%20height%3D%2722%27%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%271.2%27%20fill%3D%27%2333291f%27/%3E%3C/svg%3E"); }
+      .page-header { position: relative; background: none; color: var(--text); padding: 2.5rem 1.5rem 1.5rem; }
+      .project-name { font-family: var(--head); font-weight: 600; }
+      .project-tagline { opacity: 1; color: var(--muted); font-style: italic; margin-bottom: 0; }
+      .tabs { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.75rem; padding: 0 0.5rem; border-bottom: 1px solid var(--rule); font-size: 1.125rem; }
+      .tabs a { padding: 0.6rem 0; color: var(--muted); border-bottom: 2px solid transparent; }
+      .tabs a:hover { color: var(--text); text-decoration: none; }
+      .tabs a.active { color: var(--text); border-bottom-color: var(--accent); }
+      @media (max-width: 36em) { .tabs { column-gap: 0.9rem; font-size: 1rem; } }
+      .main-content, .main-content blockquote { color: var(--text); }
+      .main-content { font-size: 1.125rem; }
+      .main-content h1, .main-content h2, .main-content h3, .main-content h4, .main-content h5, .main-content h6 { color: var(--text); font-family: var(--head); font-weight: 600; }
+      .main-content blockquote { border-left-color: var(--rule); }
+      .main-content code, .main-content pre { color: var(--text); background-color: var(--tint); border-color: var(--rule); }
+      .main-content pre code { background: none; }
+      .main-content table th, .main-content table td { border-color: var(--rule); }
+      .main-content hr { background-color: var(--rule); }
+      a, a:hover { color: var(--accent); }
+      .lang-switch { position: absolute; top: 1rem; right: 1rem; padding: 0.3rem 0.7rem; font-size: 0.85rem; border: 1px solid var(--rule); border-radius: 0.3rem; }
+      .lang-switch:hover { background: var(--tint); text-decoration: none; }
+      .avatar { float: right; width: 16rem; height: auto; margin: 2.4rem 0 1rem 2rem; }
+      @media (max-width: 36em) { .avatar { float: none; display: block; margin: 0 auto 1rem; } }
     </style>
   </head>
   <body>
@@ -53,12 +69,8 @@
       {% assign current = site.data.nav | where: "ref", page.ref | first %}
       {% if current == nil %}{% assign current = site.data.nav | first %}{% endif %}
       <a class="lang-switch" onclick="try { localStorage.setItem('lang', this.lang) } catch (e) {}" href="{{ current[other].url | relative_url }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{% if other == "fr" %}Version française{% else %}English version{% endif %}">{{ other | upcase }}</a>
-      <img class="avatar" src="{{ '/assets/photo.jpg' | relative_url }}" alt="Vivien Goepp" width="600" height="600">
       <h1 class="project-name">{{ site.title }}</h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
-      {% if site.github.is_project_page %}
-        <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
-      {% endif %}
       {% if site.show_downloads %}
         <a href="{{ site.github.zip_url }}" class="btn">Download .zip</a>
         <a href="{{ site.github.tar_url }}" class="btn">Download .tar.gz</a>
@@ -72,14 +84,8 @@
     </nav>
 
     <main id="content" class="main-content" role="main">
+      {% if page.ref == "home" %}<img class="avatar" src="{{ '/assets/photo.jpg' | relative_url }}" alt="Vivien Goepp" width="600" height="600">{% endif %}
       {{ content }}
-
-      <footer class="site-footer">
-        {% if site.github.is_project_page %}
-          <span class="site-footer-owner"><a href="{{ site.github.repository_url }}">{{ site.github.repository_name }}</a> is maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a>.</span>
-        {% endif %}
-        <span class="site-footer-credits">This page was generated by <a href="https://pages.github.com">GitHub Pages</a>.</span>
-      </footer>
     </main>
   </body>
 </html>

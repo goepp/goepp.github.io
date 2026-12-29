@@ -1,3 +1,4 @@
 theme: jekyll-theme-cayman
 title: Vivien Goepp
-description: Mathematics teacher · PhD in statistics
+description: Mathematics teacher
+exclude: [publish.py, Gemfile, Gemfile.lock, design]

@@ -2,7 +2,7 @@
 lang: en
 ref: publications
 title: Publications
-description: Mathematics teacher · PhD in statistics
+description: Mathematics teacher
 permalink: /publications/
 ---
 

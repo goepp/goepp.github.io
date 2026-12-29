@@ -2,7 +2,7 @@
 lang: en
 ref: research
 title: Research
-description: Mathematics teacher · PhD in statistics
+description: Mathematics teacher
 permalink: /research/
 ---
 

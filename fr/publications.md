@@ -22,11 +22,11 @@ permalink: /fr/publications/
 
 ### Thèse
 
-- Thèse de doctorat : *An iterative regularized method for segmentation with applications to statistics* [[manuscrit](https://hal.archives-ouvertes.fr/tel-02473848v1), [diapositives](/phd/phd_slides.pdf)] (2019).
+- Thèse de doctorat&nbsp;: *An iterative regularized method for segmentation with applications to statistics* [[manuscrit](https://hal.archives-ouvertes.fr/tel-02473848v1), [diapositives](/phd/phd_slides.pdf)] (2019).
 
 ## Logiciels
 
-Je suis l'auteur principal des packages R suivants :
+Je suis l'auteur principal des packages R suivants&nbsp;:
 
 - *hazreg* rassemble plusieurs méthodes d'estimation régularisée du taux de hasard pour des données de survie bidimensionnelles censurées à droite [[github](https://github.com/goepp/hazreg)].
 - *aspline* réalise une régression spline à sélection automatique des nœuds [[github](https://github.com/goepp/aspline), [CRAN](https://cran.r-project.org/web/packages/aspline/index.html)].

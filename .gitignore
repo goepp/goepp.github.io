@@ -2,3 +2,6 @@ illustrations/*
 *~
 resources*
 *.swp
+_site/
+.jekyll-cache/
+.DS_Store
